@@ -202,5 +202,7 @@ def check_target(name: str, grid_csv: Path, random_csv: Path, out_dir: Path) -> 
             "verdicts": dict(sorted(counts.items())),
             "seconds": round(time.monotonic() - t0, 1),
         }
-    (out_dir / f"{name}.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+    (out_dir / f"{name}.json").write_text(
+        json.dumps(summary, indent=2) + "\n", encoding="utf-8", newline="\n"
+    )
     return summary

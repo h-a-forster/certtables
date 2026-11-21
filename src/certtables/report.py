@@ -260,6 +260,6 @@ def write_report(targets_dir: Path, out_dir: Path, manifest_path: Path) -> list[
         "",
     ]
     md_path = out_dir / "census.md"
-    md_path.write_text("\n".join(md), encoding="utf-8")
+    md_path.write_text("\n".join(md), encoding="utf-8", newline="\n")
     paths.append(md_path)
     return paths

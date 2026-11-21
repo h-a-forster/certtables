@@ -1,7 +1,9 @@
-# Rebuilt intermediates (README.md, Rebuilding); only the two summaries are committed
+# Rebuilt intermediates (README.md, Rebuilding); only the two summaries and the defect
+# figures `certtables report` renders from claims.csv are committed
 data/*
 !data/census.md
 !data/claims.csv
+!data/defects.md
 logs/
 */.venv/
 distributionsjl/jl/

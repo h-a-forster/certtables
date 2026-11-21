@@ -23,13 +23,16 @@ One Windows x86-64 machine, CPU builds, scalar calls, about an hour of wall time
   then the root-cause classes.
 - [data/claims.csv](data/claims.csv): every wrong value, with the version, exact input,
   returned value, 25-digit enclosure, ulps, LRE and root-cause class.
+- [data/defects.md](data/defects.md): the per-defect counts and worst errors REPORT.md quotes,
+  each with its filter on claims.csv. Written by `certtables report` at the repository root,
+  not by the scripts here.
 - `scripts/`: the scripts as they ran; `scripts/repro/` holds the small repros and root-cause
   checks behind the upstream reports (`jax_isolate.py` splits the JAX error into prefactor
   and continued fraction, the point of jax#42458).
 
 The intermediate files (point lists, fresh Arb enclosures, raw library output, scored files;
 about 12 MB) are not committed. They are rebuilt by the steps below into `data/`, which is
-ignored except for the two files above.
+ignored except for the three files above.
 
 ## Rebuilding
 

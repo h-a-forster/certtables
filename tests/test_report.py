@@ -96,6 +96,9 @@ def test_scored_rows_reach_the_census(tmp_path, monkeypatch):
         CASES[7][0].id,
     }
     assert all(r["lo"] for r in wrong)
+    # Committed outputs are LF on every OS, so a rerun on Windows leaves the checkout unchanged.
+    crlf = [p.name for p in (tmp_path / "results").rglob("*.*") if b"\r" in p.read_bytes()]
+    assert crlf == []
 
 
 def test_committed_census_is_what_the_committed_scores_give(tmp_path, monkeypatch):
@@ -105,6 +108,4 @@ def test_committed_census_is_what_the_committed_scores_give(tmp_path, monkeypatc
     paths = write_report(ROOT / "results" / "targets", out, ROOT / "data" / "MANIFEST.json")
     assert len(paths) == 4
     for p in paths:
-        assert p.read_text(encoding="utf-8") == (ROOT / "results" / p.name).read_text(
-            encoding="utf-8"
-        ), p.name
+        assert p.read_bytes() == (ROOT / "results" / p.name).read_bytes(), p.name

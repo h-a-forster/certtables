@@ -66,4 +66,4 @@ jobs:
         shell: bash
         run: |
           uv run certtables report
-          git diff --exit-code -- results/
+          git diff --exit-code -- results/ studies/libs-2026-11-09/data/

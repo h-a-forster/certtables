@@ -39,7 +39,7 @@ mpmath (15 digits), spotify-confidence, JAX and printed constants against them.
   Commits and PRs carry no AI attribution trailers.
 - Release hygiene: no personal names, local user paths or machine details in committed
   files. Upstream drafts in `docs/upstream/` are drafts only; never file them without the
-  owner's go-ahead.
+  maintainer's go-ahead.
 - README and REPORT tables and summary figures are copies of `results/published.md`
   (`certtables report` writes it); change `published.py`, rerun, and copy, never type a number.
   `tests/test_published.py` and CI hold the documents to it.
@@ -84,7 +84,7 @@ uv run certtables report
 ## Status and next steps
 
 Updated: 2026-11-06. Version 0.1.0: tables built, six targets scored, `REPORT.md` written,
-upstream drafts in `docs/upstream/`, filed reports in `docs/upstream.md`. Open work is in `backlog.md`.
+upstream drafts in `docs/upstream/`, filed reports in `docs/upstream.md`.
 
 Rerun `check`, `report` and `scripts/upstream_checks.py` when SciPy ships a newer Boost: the
 `t` and `f.ppf` findings should change. The lock pins SciPy 1.18.1 and JAX 0.12.0.1.

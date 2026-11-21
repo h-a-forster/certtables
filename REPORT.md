@@ -154,14 +154,16 @@ Double-precision inputs are the exact doubles the table certifies; single-precis
 scored against fresh Arb enclosures at the exact binary32 input, with the same number of ulps
 (relative 5.4e-4, `FLT_MIN` floor). Every count below is in
 [studies/libs-2026-11-09/data/census.md](studies/libs-2026-11-09/data/census.md), and every
-wrong value, with its input and 25-digit enclosure, in `data/claims.csv` beside it.
+wrong value, with its input and 25-digit enclosure, in `data/claims.csv` beside it. The figures
+in the last column are counted from those claims in
+[data/defects.md](studies/libs-2026-11-09/data/defects.md), which gives the filter for each.
 
 | Library | Version | Double: grid wrong | Double: random wrong | Main defect |
 |---|---|---|---|---|
-| PyTorch | 2.15.0+cpu | 48 / 710 | 589 / 2,903 | single-precision pi in the double `gammainc` asymptotic series (51 points, up to 1.15e7 ulp); `Normal.icdf` is `erfinv(2p - 1)` (477, `-inf` below p = 1e-16); `Normal.cdf` is `(1 + erf)/2` (106, known) |
+| PyTorch | 2.15.0+cpu | 48 / 710 | 589 / 2,903 | single-precision pi in the double `gammainc` asymptotic series (51 points, up to 1.15e7 ulp); `Normal.icdf` is `erfinv(2p - 1)` (477; `-inf` at the 461 with p up to 2.71e-17); `Normal.cdf` and `special.ndtr` are `(1 + erf)/2` (106 values at 53 inputs, known) |
 | JAX | 0.12.0.1 | 11 / 710 | 12 / 2,979 | `gammainc` at large `a`: at least 9.59 digits in double, but `chi2.sf(1e6, 1e6)` = 0.4335 in the default float32 (true 0.4998) |
-| TFP | 0.25.0, TF 2.21.0 | 166 / 3,370 | 84 / 5,329 | `survival_function` falls back to `1 - cdf` for Chi2, Gamma and Binomial (175 points; Beta too, outside table v1); far-tail `StudentT.quantile` (43) |
-| Distributions.jl | 0.25.134 | 501 / 5,932 | 629 / 9,552 | `KSDist` cdf misses a power in `cdf_durbin` (up to 33% off in the body); t and F quantiles and tails through `beta_inc` and `beta_inc_inv` (StatsFuns, SpecialFunctions); one input hangs |
+| TFP | 0.25.0, TF 2.21.0 | 166 / 3,370 | 84 / 5,329 | `survival_function` falls back to `1 - cdf` for Chi2 and Binomial (175 points: Chi2 103, Binomial 72), Beta (64, outside table v1) and, by the same code path, Gamma (no table v1 point); far-tail `StudentT.quantile` (43) |
+| Distributions.jl | 0.25.134 | 501 / 5,932 | 629 / 9,552 | `KSDist` cdf misses a power in `cdf_durbin` (up to 33% off where the exact cdf is at least 1e-6, 3.4 times the exact value at 8e-41); t and F quantiles and tails through `beta_inc` and `beta_inc_inv` (StatsFuns, SpecialFunctions); one input hangs |
 
 Single precision (grid, random): PyTorch 9 / 702 and 104 / 2,069, JAX 5 / 702 and 4 / 2,101,
 TFP 79 / 2,399 and 43 / 3,142. Normal CDFs and quantiles are clean in JAX, TFP and

@@ -89,7 +89,9 @@ def cmd_build(args: argparse.Namespace) -> int:
             for k, v in _versions().items()
             if k in ("python", "certtables", "python-flint", "mpmath")
         }
-        MANIFEST.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+        MANIFEST.write_text(
+            json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n"
+        )
     return status
 
 
@@ -158,7 +160,10 @@ def cmd_report(args: argparse.Namespace) -> int:
     paths = write_report(RESULTS / "targets", RESULTS, MANIFEST)
     tables = RESULTS / "published.md"
     tables.write_text(published.render(Path()), encoding="utf-8", newline="\n")
-    for p in [*paths, tables]:
+    defects = published.STUDY / "defects.md"
+    text = published.render_defects(published.STUDY / "claims.csv")
+    defects.write_text(text, encoding="utf-8", newline="\n")
+    for p in [*paths, tables, defects]:
         print(p)
     return 0
 

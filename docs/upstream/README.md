@@ -1,6 +1,6 @@
 # Upstream drafts
 
-Drafts for maintainers; file one only with the owner's go-ahead. What was filed and what
+Drafts for upstream maintainers; file one only with the certtables maintainer's go-ahead. What was filed and what
 became of it is in [../upstream.md](../upstream.md). Each
 draft was checked against the project's tracker on 2026-11-06 (GitHub search and the issues
 named in it). Counts come from `results/upstream-checks.json`, `results/wrong.csv` and the
